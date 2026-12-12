@@ -4,21 +4,22 @@
 
 # OKIVA Desktop
 
-**Kurum verilerini, ders programını ve nöbet çizelgelerini tek çatı altında yöneten, tamamen yerel çalışan okul yönetim platformu.**
+**Kurum verilerini, ders programını ve nöbet çizelgelerini tek çatı altında yöneten, bulut yapay zekâ asistanlı okul yönetim platformu.**
 
 <p>
   <img src="https://img.shields.io/badge/Durum-Kapal%C4%B1%20Beta-2563eb?style=flat-square&labelColor=0f172a" alt="Durum" />
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0ea5e9?style=flat-square&labelColor=0f172a" alt="Platform" />
   <img src="https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-e11d48?style=flat-square&labelColor=0f172a" alt="Dil" />
+  <img src="https://img.shields.io/badge/YZ-Bulut%20API-7c3aed?style=flat-square&labelColor=0f172a" alt="YZ: Bulut API" />
   <img src="https://img.shields.io/badge/Lisans-Tescilli-475569?style=flat-square&labelColor=0f172a" alt="Lisans" />
 </p>
 
 <p>
   <a href="#nedir">Nedir</a> ·
   <a href="#ozellikler">Özellikler</a> ·
+  <a href="#yapay-zeka">Yapay Zekâ</a> ·
   <a href="#mimari">Mimari</a> ·
-  <a href="#gereksinimler">Gereksinimler</a> ·
-  <a href="#erisim">Erişim</a> ·
+  <a href="#planlar">Planlar</a> ·
   <a href="#guvenlik">Güvenlik</a>
 </p>
 
@@ -30,9 +31,14 @@
 
 ## Nedir?
 
-**OKIVA Desktop**, okulların günlük idari yükünü tek bir masaüstü uygulamasında toplayan bir kurum yönetim platformudur. Ders programı planlamasından nöbet dağıtımına, resmî belge üretiminden yapay zekâ destekli asistana kadar tüm süreçler **kurumun kendi bilgisayarında**, bulut bağımlılığı olmadan yürütülür.
+**OKIVA Desktop**, okulların günlük idari yükünü tek bir masaüstü uygulamasında toplayan bir kurum yönetim platformudur. Ders programı planlamasından nöbet dağıtımına, resmî belge üretiminden yapay zekâ destekli asistana kadar tüm süreçler tek arayüzde yürütülür.
 
-Uygulamanın tasarım ilkesi tek cümleye indirgenebilir: **veri kurumdan çıkmaz.** Sunucu, hesap, abonelik veya internet bağlantısı gerekmez; kurulum sonrası uygulama tamamen çevrimdışı çalışır.
+Mimari iki parçalıdır:
+
+- **Kurumun çekirdek verisi** (öğrenci ve personel kayıtları, ders programı, nöbet çizelgesi, belgeler) kurumun kendi bilgisayarında, yerel veritabanında saklanır ve işlenir. Çekirdek modüller internet bağlantısı olmadan çalışır.
+- **Yapay zekâ asistanı** OKIVA tarafından sağlanan **bulut API** üzerinden çalışır. Müşterinin model indirmesi, GPU donanımı veya yerel yapay zekâ kurulumu yapması gerekmez; model OKIVA tarafında barındırılır ve güncel tutulur.
+
+Yapay zekâ özellikleri **ücretli planlara** dahildir ve kullanım kotasına göre faturalandırılır.
 
 > Bu depo yalnızca **ürün tanıtımı ve belgelendirme** içindir. OKIVA Desktop tescilli (proprietary) bir yazılımdır; kaynak kodu kamuya açık değildir.
 
@@ -45,10 +51,10 @@ Uygulamanın tasarım ilkesi tek cümleye indirgenebilir: **veri kurumdan çıkm
 | **Ders Programı** | Haftalık programı kısıtlar, oda uygunluğu ve pedagojik denetim kurallarıyla otomatik oluşturan planlama motoru; elle sabitleme ve takas desteği |
 | **Nöbet Yönetimi** | Adil dağıtım kurallarıyla taslak çizelge üretimi ve onay akışı |
 | **Belge Stüdyosu** | Kurum içi sürümlenmiş şablonlarla resmî belge üretimi; PDF ve Excel (`.xlsx`) çıktısı |
-| **OKIVA AI** | Tamamen yerelde çalışan, kurum verisine araç çağrılarıyla erişen yapay zekâ asistanı — dış servise istek göndermez |
+| **OKIVA AI** | Bulut API üzerinden çalışan, kurum verisine araç çağrılarıyla erişen yapay zekâ asistanı — model OKIVA tarafından sağlanır ve güncellenir |
 | **Kurum İzolasyonu** | Her kurum kendi izole veri alanında çalışır; kurumlar arası veri karışması mimari düzeyde engellenir |
 | **Türkçe Odaklı Deneyim** | Türkçe sıralama ve arama kurallarına uygun arayüz, özel pencere kabuğu ve tutarlı tipografi |
-| **Çevrimdışı Çalışma** | İnternet olmadan tüm modüller tam işlevsel; veri egemenliği tamamen kurumda |
+| **Yerel Öncelikli Çekirdek** | Çekirdek modüller çevrimdışı çalışır; ağ bağımlılığı yalnızca yapay zekâ özelliklerinde söz konusudur |
 
 <!-- SCREENSHOTS:START -->
 ## Ekran Görüntüleri
@@ -64,11 +70,32 @@ Uygulamanın tasarım ilkesi tek cümleye indirgenebilir: **veri kurumdan çıkm
 | OKIVA AI | _yakında_ |
 <!-- SCREENSHOTS:END -->
 
+<a id="yapay-zeka"></a>
+
+## Yapay Zekâ Nasıl Çalışır?
+
+| Konu | Açıklama |
+| :--- | :--- |
+| **Modelin yeri** | OKIVA tarafında barındırılır; istemci uygulama modele **API** üzerinden erişir |
+| **Müşteri kurulumu** | Model indirme, GPU, CUDA veya yerel çalışma zamanı gerekmez |
+| **Ücretlendirme** | Ücretli plan; kullanım kotası / kredi bazlı |
+| **Gönderilen veri** | Yalnızca istemi yanıtlamak için gereken bağlam gönderilir; tüm veritabanı topluca yüklenmez |
+| **İletim güvenliği** | Trafik TLS ile şifrelenir; API anahtarları istemcide güvenli biçimde saklanır |
+| **Çevrimdışı davranış** | İnternet yoksa yalnızca YZ modülü devre dışı kalır; ders programı, nöbet ve belge modülleri çalışmaya devam eder |
+
+### Veri Akışı
+
+| Veri | Nerede bulunur |
+| :--- | :--- |
+| Öğrenci/personel kayıtları, ders programı, nöbet çizelgesi, belgeler | **Kurumun cihazında** — yerel veritabanı |
+| YZ istemi ve isteğe özel bağlam | **OKIVA YZ API (bulut)** — yalnızca istek işlenirken |
+| Müşteri verisiyle model eğitimi | **Yapılmaz** |
+
 <a id="mimari"></a>
 
 ## Mimariye Kuş Bakışı
 
-Uygulama dört katmandan oluşur. Ayrıntılar tescilli olduğu için kapsam dışıdır; aşağıdaki şema yalnızca genel yaklaşımı açıklar.
+Ayrıntılar tescilli olduğu için kapsam dışıdır; aşağıdaki şema yalnızca genel yaklaşımı açıklar.
 
 ```text
 ┌──────────────────────────────────────────────┐
@@ -80,17 +107,20 @@ Uygulama dört katmandan oluşur. Ayrıntılar tescilli olduğu için kapsam dı
 ├──────────────────────────────────────────────┤
 │  Yerel depolama  ·  kurum bazlı izole veri   │
 └──────────────────────────────────────────────┘
-              ↕ (yalnızca yerel)
-        Yerel yapay zekâ çalışma zamanı
+                 │ TLS
+                 ▼
+      OKIVA Yapay Zekâ API (bulut)
+      ·  barındırılan model, güncel tutulur
+      ·  yalnızca YZ özellikleri için
 ```
 
-- Tüm iş mantığı **native** tarafta yürür; arayüz yalnızca sunum yapar.
-- Yapay zekâ çalışma zamanı **yalnızca yerel geri döngü** üzerinden erişilir; dış ağ çağrısı yoktur.
-- Veritabanı dosyaları kurum bazında ayrıştırılır ve depoya/dağıtıma dahil edilmez.
+- Çekirdek iş mantığı **yerelde** yürür; arayüz yalnızca sunum yapar.
+- Kurum verisi yerel veritabanında kalır; ağa çıkan tek akış **YZ istemleridir**.
+- Yapay zekâ erişimi OKIVA hesabı ve API anahtarı ile yetkilendirilir.
 
 ### Teknoloji
 
-`Tauri v2` · `React 19` · `TypeScript` · `Rust` · `SQLite` · `Tailwind CSS` · `Vite` · `Ollama` (yerel yapay zekâ)
+`Tauri v2` · `React 19` · `TypeScript` · `Rust` · `SQLite` · `Tailwind CSS` · `Vite` · `Bulut LLM API` (OpenAI-uyumlu)
 
 <a id="gereksinimler"></a>
 
@@ -101,14 +131,22 @@ Uygulama dört katmandan oluşur. Ayrıntılar tescilli olduğu için kapsam dı
 | **İşletim Sistemi** | Windows 10 / 11 (64-bit) |
 | **Çalışma Zamanı** | Microsoft Edge WebView2 Runtime |
 | **Disk** | Kurulum için ~250 MB, veri için kurum büyüklüğüne göre değişken |
-| **Ağ** | Zorunlu değil — uygulama tamamen çevrimdışı çalışır |
-| **Yapay Zekâ (isteğe bağlı)** | Yerel model çalışma zamanı; yoksa AI modülü devre dışı kalır, diğer modüller etkilenmez |
+| **Ağ** | Çekirdek modüller için **gerekmez**; yapay zekâ özellikleri için **gerekir** |
+| **GPU** | Gerekmez — model bulutta çalışır |
 
-<a id="erisim"></a>
+<a id="planlar"></a>
 
-## Kurulum ve Erişim
+## Planlar ve Erişim
 
-OKIVA Desktop, **kurumsal lisans** kapsamında dağıtılmaktadır. Kaynak kodu herkese açık olmadığı için depodan derleme adımları paylaşılmaz.
+OKIVA Desktop, **kurumsal lisans** kapsamında dağıtılır; yapay zekâ özellikleri ücretli plana dahildir. Kaynak kodu herkese açık olmadığı için depodan derleme adımları paylaşılmaz.
+
+| Plan | Kapsam |
+| :--- | :--- |
+| **Değerlendirme** | Sınırlı süre ve YZ kotası ile ürün denemesi |
+| **Kurumsal** | Tam modül erişimi, tanımlı YZ kullanım kotası, destek |
+| **Genişletilmiş** | Daha yüksek YZ kotası ve öncelikli destek |
+
+Güncel fiyatlandırma, kota miktarları ve sözleşme koşulları talebe göre iletilir:
 
 - **Demo / değerlendirme talebi:** [mertali9812@gmail.com](mailto:mertali9812@gmail.com?subject=OKIVA%20Demo%20Talebi)
 - **Kurumsal lisans ve fiyatlandırma:** aynı adres üzerinden
@@ -120,10 +158,13 @@ Kurulum paketleri imzalı olarak, yalnızca lisanslı kurumlara özel kanaldan i
 
 ## Güvenlik ve Gizlilik
 
-- **Veri yerelde kalır:** Kurum verisi hiçbir bulut servisine gönderilmez; ağ üzerinden dışarı aktarım yapılmaz.
+- **Çekirdek veri kurumda kalır:** Öğrenci/personel kayıtları, ders programı ve belgeler kurumun cihazındaki yerel veritabanında saklanır.
+- **Yapay zekâda veri aktarımı açıktır:** YZ özellikleri kullanıldığında, istemi yanıtlamak için gereken bağlam OKIVA YZ API'sine gönderilir. Bu aktarım TLS ile şifrelenir ve yalnızca istek işlenirken gerçekleşir.
+- **Veri işleyen ilişkisi:** YZ hizmeti kapsamında OKIVA, kurum adına veri işleyen konumundadır; aktarım, saklama ve silme koşulları kurumsal sözleşmede ve aydınlatma metninde düzenlenir.
+- **Model eğitimi:** Müşteri verisi model eğitimi veya iyileştirmesi için kullanılmaz.
+- **KVKK uyumu:** Kurum, veri sorumlusu olarak aydınlatma ve açık rıza yükümlülüklerini yerine getirir; OKIVA gerekli teknik ve idari tedbirleri sağlar.
 - **Kurum izolasyonu:** Her kurum ayrı veri alanında çalışır; yetkisiz erişim mimari düzeyde engellenir.
-- **KVKK uyumu:** Kişisel veriler yalnızca kurumun kendi donanımında işlenir; veri işleyen üçüncü taraf yoktur.
-- **Yerel yapay zekâ:** Model çıktıları ve komutlar cihaz dışına çıkmaz.
+- **API anahtarı güvenliği:** Erişim anahtarları istemcide güvenli biçimde saklanır, paylaşılmaz ve iptal edilebilir.
 - **Sorumlu açıklama:** Güvenlik açığı bildirimi için lütfen [`SECURITY.md`](SECURITY.md) dosyasındaki süreci izleyin — herkese açık *Issue* açmayın.
 
 ## Lisans
