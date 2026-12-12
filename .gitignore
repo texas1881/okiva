@@ -1,0 +1,52 @@
+# --- OKIVA public showcase repo ---
+# Bu depo YALNIZCA tanıtım/belge içindir. Kaynak kod buraya asla girmez.
+
+# Kaynak kod ve derleme çıktıları
+src/
+src-tauri/
+public/
+tools/
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+package.json
+package-lock.json
+vite.config.ts
+tsconfig.json
+index.html
+Cargo.toml
+Cargo.lock
+
+# İç dokümantasyon
+AGENTS.md
+HANDOFF.md
+CONTRIBUTING.md
+CONTRIBUTORS.md
+.agents/
+.github/
+skills-lock.json
+
+# Veri ve sırlar
+*.db
+*.sqlite
+*.sqlite3
+authority.db
+tenant-*.db
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+secrets/
+credentials*
+
+# Medya kaynak dosyaları (yalnızca son hâller yayımlanır)
+assets/brand-kit/04-original-design/
+assets/animation-source/
+assets/splash-source/
+
+# Sistem dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store

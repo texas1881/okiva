@@ -1,0 +1,44 @@
+OKIVA Desktop — Lisans Belgesi
+==============================
+
+Telif Hakkı © 2026 OKIVA. Tüm hakları saklıdır.
+
+1. Lisans Türü
+   Bu yazılım, birlikte sunulan tüm kaynak kodunu, belgelendirmeyi, görsel
+   materyali (logo, banner ve marka varlıkları) ve veri dosyalarını kapsayacak
+   biçimde tescilli (proprietary) bir yazılımdır. Açık kaynak lisansı
+   KAPSAMMAZ; MIT, Apache, GPL veya benzeri açık kaynak lisansları altında
+   sunulmamaktadır.
+
+2. Kullanım Hakkı
+   Yazılımın kurulumu, çalıştırılması ve kurum içinde kullanımı, geçerli bir
+   OKIVA kurum lisansı edinmiş kurumlar ve kişilerle sınırlıdır. Lisansın
+   sürüm, süre ve kapasiteleri OKIVA lisans planlarında belirlenir.
+
+3. Kısıtlamalar
+   Lisans sahibi olmayanlar için aşağıdakiler yalnızca yazılı izinle mümkündür:
+   - Kaynağı veya derlenmiş biçimiyle çoğaltma ve dağıtım
+   - Alt lisanslama, satış veya devir
+   - Kaynak kodunu değiştirme ve türetme
+   - Marka adının, logonun ve tasarım tokenlarının OKIVA dışındaki bir
+     ürün veya projede kullanımı
+   - Tersine mühendislik, dekompilasyon ve kaynak koda erişim girişimleri
+     (yasağın zorunlu kıldığı istisnalar saklıdır)
+
+4. Marka
+   OKIVA, OKIVA AI adı, logosu, renk sistemi ve Design System 2.0 OKIVA'ya
+   aittir. Repoya erişen materyaller başka bir ürün kimliği altında
+   yeniden kullanılamaz.
+
+5. Veri ve Yerellik
+   Yazılım, kullanıcı verisini yerel SQLite veritabanında saklar; bulut
+   bağlantısı zorunlu değildir. Veri sorumluluğu, ilgili mevzuat ve KVKK
+   çerçevesinde kuruma aittir.
+
+6. Soru ve Lisans Talepleri
+   Lisans edinme, genişletme veya özel kullanım izinleri için OKIVA
+   yetkililerine başvurunuz. GitHub deposu özel (private) olduğundan yalnızca
+   lisans kapsamındaki davetli işbirlikçiler erişebilir.
+
+Bu belge, OKIVA yazılımının ve depo içeriğinin lisans koşullarını özetler;
+geçerli mevzuata tabi biçimde yorumlanır.
